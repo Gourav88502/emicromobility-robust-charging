@@ -292,7 +292,7 @@ with tab_data:
 """)
     st.subheader("Method")
     st.markdown("""
-1. Build **Low / Medium / High × growth** demand scenarios from the UoW Bikes data.
+1. Build **Low / Medium / High × growth** demand scenarios, estimated from DfT trial data.
 2. **Hourly energy-balance** dispatch over 8,760 h with a *constrained grid
    connection* (PV → battery → capped grid, off-peak battery top-up).
 3. **Robust optimisation** of 150 designs × 15 scenarios via five rules: naive,
@@ -301,7 +301,7 @@ with tab_data:
 5. **Tornado** + variance-based **global (Sobol)** sensitivity.
 6. **Robustness-of-robustness** sweep + benchmark **validation**.
 """)
-    st.subheader("Headline scenario demand (from real Coventry data)")
+    st.subheader("Headline scenario demand (estimated from DfT trial data)")
     st.dataframe(demand_model.scenario_summary(), use_container_width=True, hide_index=True)
     st.caption("All assumptions live in `src/config.py`; every figure is reproducible "
                "via `python run_analysis.py`.")

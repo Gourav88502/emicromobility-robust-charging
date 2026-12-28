@@ -43,13 +43,13 @@ CARBON_REGION_NAME = "West Midlands"
 HOURS_PER_YEAR = 8760
 
 # --------------------------------------------------------------------------- #
-#  1. Demand model  (UoW Bikes shared e-bike data + literature)
+#  1. Demand model  (DfT trial data for the UoW Bikes scheme + literature)
 # --------------------------------------------------------------------------- #
 # SCOPE (Theme 3): a shared-micromobility DEPOT charging hub serving a mixed
 # fleet of shared e-bikes and e-cargo bikes. Vehicles are charged at the
 # depot through AC charge points (e-bikes / e-cargo bikes accept 3-7 kW; e-bike
-# battery packs are bench-charged). Demand is anchored to the REAL UoW Bikes
-# trial (trips, fleet size, trip distance) and scaled for the higher energy
+# battery packs are bench-charged). Demand is estimated for the UoW Bikes
+# scheme from DfT trial data (seasons, trip distance) and the values below, and scaled for the higher energy
 # intensity of the e-bike / e-cargo bike mix.
 #
 # Demand is decomposed into two INDEPENDENT factors (no double counting):
@@ -85,11 +85,9 @@ DEMAND_GROWTH_SATURATION = 3.0
 # Battery capacity of one e-bike (Wh) — used to convert energy to "charges".
 BIKE_BATTERY_WH = 500.0              # ~0.5 kWh typical shared e-bike pack
 
-# Fraction of the local fleet's charging served by THIS depot hub (~half; a
-# mid-sized neighbourhood depot — larger operators run several). This places
+# Fraction of the local fleet's charging served by THIS depot hub. This places
 # demand in the range where PV (5-25 kWp), storage (0-50 kWh) AND charge-point
-# count (4-20) are all binding decisions. The conclusion is shown to hold across
-# 0.35-0.6 coverage in the robustness-of-robustness analysis.
+# count (4-20) are all binding decisions. Other shares were not tested.
 STATION_DEMAND_SHARE = 0.9
 
 # SMART (deferrable) charging. A depot's charging load is highly flexible: a
@@ -156,7 +154,7 @@ CHARGER_POWER_KW = {"baseline": 3.0, "low": 2.0, "high": 7.0}
 CHARGER_AVAILABILITY = {"baseline": 0.95, "low": 0.90, "high": 0.99}
 
 # --------------------------------------------------------------------------- #
-#  5. Cost assumptions  (BEIS / IRENA / BloombergNEF / OZEV / Zap-Map / STA)
+#  5. Cost assumptions  (guided by BEIS / IRENA / BloombergNEF / OZEV)
 # --------------------------------------------------------------------------- #
 PV_CAPEX_PER_KWP = {"baseline": 1100.0, "low": 900.0, "high": 1400.0}    # GBP/kWp
 BATTERY_CAPEX_PER_KWH = {"baseline": 350.0, "low": 250.0, "high": 450.0} # GBP/kWh
@@ -167,7 +165,7 @@ ELECTRICITY_TARIFF = {"baseline": 0.26, "low": 0.22, "high": 0.30}   # GBP/kWh (
 ELECTRICITY_TARIFF_UNCERTAINTY = 0.15
 FEED_IN_TARIFF = 0.05                    # GBP/kWh export credit (SEG, conservative)
 
-# Time-of-use commercial tariff (GBP/kWh) by hour (UK Power Networks ToU shape):
+# Time-of-use commercial tariff (GBP/kWh) by hour (our assumption, typical shape):
 # cheap overnight, standard daytime, expensive 16:00-19:00 peak. Mean ~ baseline.
 TOU_TARIFF = [
     0.16, 0.16, 0.16, 0.16, 0.16, 0.16,   # 00-05  off-peak (night)
@@ -210,7 +208,7 @@ CHARGER_COUNTS = list(range(4, 21, 4))        # 4,8,12,16,20
 # ~14 kW reflects an existing modest 3-phase import limit (≈20 A/phase). A
 # higher-capacity upgrade typically needs a DNO reinforcement costing tens of
 # thousands of pounds and many months, which is precisely why on-site solar +
-# storage is attractive. The conclusion is shown to hold across 10-22 kW in the
+# storage is attractive. The conclusion is tested for 6-24 kW in the
 # robustness-of-robustness analysis (src/robustness.py) — NOT an artefact of this
 # single value.
 GRID_CONNECTION_KW = 15.0

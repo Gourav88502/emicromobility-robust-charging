@@ -4,8 +4,8 @@ economics.py
 Techno-economic engine: CAPEX, OPEX, battery replacement, levelised cost of
 energy (LCOE), net present value (NPV) and total cost of ownership (TCO).
 
-All cost benchmarks come from src/config.py (BEIS, IRENA, BloombergNEF, OZEV,
-Zap-Map, Solar Trade Association). Every figure is therefore traceable.
+All cost values come from src/config.py (guided by BEIS, IRENA, BloombergNEF and
+OZEV; see REFERENCES.md). Some of them are our own assumptions.
 """
 
 from __future__ import annotations
@@ -59,7 +59,7 @@ def annual_battery_replacement_cost(design: Design,
     Amortised battery replacement cost (GBP/yr). The battery ages BOTH by cycling
     (throughput / DoD-adjusted cycle life) AND by calendar time, so the annual
     replacement fraction is the greater of the two — capturing that a lightly
-    cycled pack is still replaced at end of calendar life (Lith 2021; Mongird 2020).
+    cycled pack is still replaced at end of calendar life (Mongird 2020).
     """
     if design.battery_kwh <= 0:
         return 0.0
@@ -68,7 +68,7 @@ def annual_battery_replacement_cost(design: Design,
     usable = design.battery_kwh * config.BATTERY_DOD
     if usable <= 0:
         return 0.0
-    # Deeper depth-of-discharge shortens cycle life (Lith 2021): derate roughly
+    # Deeper depth-of-discharge shortens cycle life. Our assumption: derate roughly
     # linearly with DoD relative to a 0.8 reference.
     dod_derate = max(0.5, 1.0 - 0.6 * (config.BATTERY_DOD - 0.8))
     effective_cycle_life = cycle_life * dod_derate

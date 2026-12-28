@@ -392,7 +392,7 @@ def _write_report(figs: dict, r: dict):
              "05_cost_distribution", "10_robustness", "06_tornado", "09_global_sensitivity",
              "11_validation", "07_energy_balance", "08_energy_sources"]
     titles = {
-        "01_scenario_demand": "1. Demand scenarios (from UoW Bikes data)",
+        "01_scenario_demand": "1. Demand scenarios (estimated from DfT trial data)",
         "04_demand_fan": "2. Monte-Carlo demand fan (500 samples)",
         "02_pareto": "3. Cost vs robustness — Pareto frontier (5 decision rules)",
         "03_design_comparison": "4. Decision-rule comparison",
@@ -442,14 +442,14 @@ def _write_report(figs: dict, r: dict):
   <div class="kpi"><span>Value of robustness (worst-case cost)</span>
     <b>-{vor['worst_cost_reduction_pct']:.0f}%</b><span>GBP {vor['worst_cost_reduction']:,.0f}/yr saved vs naive design</span></div>
   <div class="kpi"><span>Guaranteed fleet service (worst case)</span>
-    <b>{vor['robust_min_service']*100:.0f}%</b><span>vs {vor['naive_min_service']*100:.0f}% for the naive design</span></div>
-  <div class="kpi"><span>Carbon saving</span>
+    <b>{vor['robust_min_service']*100:.1f}%</b><span>vs {vor['naive_min_service']*100:.1f}% for the naive design</span></div>
+  <div class="kpi"><span>Carbon saving with the highest demand</span>
     <b>{r['emissions']['carbon_saving_tCO2_yr']:.1f} t/yr</b><span>{r['emissions']['carbon_saving_pct']:.0f}% vs grid-only charging</span></div>
  </div>
  {cards}
 </div>
 <footer>Generated automatically by <code>run_analysis.py</code>.
- Data: UoW Bikes shared e-bike schemes (real), PVGIS-calibrated solar, National Grid ESO carbon intensity.</footer>
+ Data: demand estimated from DfT e-scooter trial data for the UoW Bikes scheme, PVGIS solar, National Grid ESO carbon intensity.</footer>
 </body></html>"""
     (config.OUTPUT_DIR / "index.html").write_text(html, encoding="utf-8")
 

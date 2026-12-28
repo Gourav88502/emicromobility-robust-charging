@@ -30,7 +30,7 @@ D.fleet_dft    = mean(dft.fleet_size, 'omitnan');
 D.avail24 = [0.95 0.95 0.95 0.95 0.95 0.92 0.85 0.65 0.45 0.30 0.25 0.25 ...
              0.25 0.25 0.30 0.40 0.55 0.70 0.82 0.90 0.93 0.95 0.95 0.95]';
 
-% Time-of-use commercial tariff (UK Power Networks shape), GBP/kWh
+% Time-of-use commercial tariff (our assumption, typical shape), GBP/kWh
 D.tou24 = [0.16 0.16 0.16 0.16 0.16 0.16 0.22 0.26 0.26 0.26 0.26 0.26 ...
            0.26 0.26 0.26 0.26 0.38 0.38 0.38 0.28 0.24 0.22 0.18 0.16]';
 

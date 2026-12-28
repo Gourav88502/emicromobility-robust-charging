@@ -1,22 +1,22 @@
 """
 demand_model.py
 ===============
-Turns the real UoW Bikes shared e-bike monthly data into an 8,760-hour charging
-energy-demand series, for Low / Medium / High scenarios and for arbitrary
+Turns the monthly demand data of the scheme (estimated from DfT trial data, or the
+official UoW Bikes file when present) into an 8,760-hour charging energy-demand series, for Low / Medium / High scenarios and for arbitrary
 Monte-Carlo parameter draws.
 
 Pipeline
 --------
-monthly trips & fleet (DfT)  ->  seasonal monthly weights
+monthly trips (DfT) & fleet (assumption)  ->  seasonal monthly weights
         +  scenario trips/bike/day, fleet utilisation, growth
         +  trip distance (km) x trip energy (Wh/km)            ->  daily kWh
-        +  weekday / weekend distinction (DfT data, 1.25x weekend)  ->  daily kWh
+        +  weekday / weekend distinction (assumption, 1.25x weekend)  ->  daily kWh
         +  24-hour demand shape (peak 17-21h, smart-charging aware)  ->  hourly kWh
 
 Weekday/Weekend Modelling
 --------------------------
 Shared e-micromobility exhibits a strong day-of-week effect: weekend trip
-intensity is typically 1.2–1.4× weekdays in the UoW Bikes data (riders
+intensity is assumed to be 1.25× weekdays, as the DfT data are monthly (riders
 use bikes for leisure rather than commuting).  Ignoring this collapses
 two structurally different demand regimes into one, underestimating the
 realistic 48-hour peak and the battery sizing requirement at hubs with
@@ -113,7 +113,7 @@ _IS_WEEKEND = (_DOW_IDX >= 5).astype(float)   # Sat=5, Sun=6 -> 1.0; Mon-Fri -> 
 _DEFAULT_SHAPE = normalised_hourly_shape()
 _SMART_WEIGHT_CACHE: np.ndarray | None = None
 
-# Weekday / weekend demand scaling factors (empirical from UoW Bikes data).
+# Weekday / weekend demand scaling factors (our assumption: the DfT data are monthly).
 # Weekend trip intensity is ~25 % higher than weekday (leisure vs commute mix).
 # Weighted average preserves the correct weekly total (2/7 × 1.25 + 5/7 × 1.0 = 1.071),
 # so the annual totals from annual_demand_kwh() are not distorted.

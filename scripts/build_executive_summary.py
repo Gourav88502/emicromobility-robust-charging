@@ -83,8 +83,8 @@ def _content() -> dict:
           "grid-connected hub? How do charge and discharge profiles differ between "
           "private and shared e-bikes?", False)],
         [("Methodology (Figure 1). ", True),
-         ("We build Low, Medium and High demand scenarios from real DfT shared-micromobility "
-          "monitoring data (all UK trial areas), adapted to a UoW e-bike scheme, and scale them "
+         ("We build Low, Medium and High demand scenarios for a UoW e-bike scheme, estimated from "
+          "DfT trial data and our own assumptions, and scale them "
           "across a growth range into 15 weighted scenarios; the official UoW Bikes file is used "
           "when provided. A physics-based route model (Burani 2022; Ouf 2023) gives the energy each "
           "ride draws from gradient, speed and assist, and produces the Theme 2 "
@@ -93,7 +93,7 @@ def _content() -> dict:
           "designs (PV 5-25 kWp, battery 0-50 kWh, 4-20 bays) under five decision rules "
           "(naive, two-stage stochastic, CVaR, minimax-regret, maximin) and map the "
           "cost-versus-robustness frontier. We then test the result with a 500-run "
-          "Monte-Carlo, Sobol sensitivity, a penalty-grid-horizon robustness sweep, and "
+          "Monte-Carlo, Sobol sensitivity, penalty-grid and horizon sweeps, and "
           "validation against published data. Solar (PVGIS, Coventry) and grid carbon "
           "(National Grid ESO, West Midlands) are real API data.", False)],
     ]
@@ -115,12 +115,12 @@ def _content() -> dict:
           f"and CVaR designs, and the robust (maximin) design still gives the lowest "
           f"worst-case cost. Across the Monte-Carlo fan its 95th-percentile cost is "
           f"£{mc['robust']['cost_p95']:,.0f} against £{mc['naive']['cost_p95']:,.0f}, "
-          f"roughly halving the downside. It beats the naive design in "
+          f"a little higher. Its worst case is cheaper in "
           f"{rob['fraction_robust_beats_naive_pct']:.0f}% of {rob['n_combinations']} "
           f"penalty-grid cases ({val} benchmarks validated).", False)],
         [("Does a battery pay? ", True),
-         (f"Because charging is flexible, smart scheduling flattens the load below the "
-          f"grid limit, so a battery never enters the robust design at the 15 kW "
+         (f"Because charging is flexible, smart scheduling keeps the load below the "
+          f"grid limit almost always, so a battery never enters the robust design at the 15 kW "
           f"connection. A dedicated grid sweep shows a battery only pays at {sb_txt} "
           f"(toward off-grid). The greenest and cheapest answer is solar plus smart "
           f"bays, which also avoids the embodied carbon of an unneeded battery.", False)],
@@ -135,7 +135,7 @@ def _content() -> dict:
           f"age faster, which is why a shared scheme needs the managed hub and long-life "
           f"LFP cells.", False)],
         [("Sustainability. ", True),
-         (f"The hub avoids {emis['carbon_saving_tCO2_yr']:.1f} tCO₂/yr, about "
+         (f"The hub avoids {emis['carbon_saving_tCO2_yr']:.1f} tCO₂/yr with the highest demand, about "
           f"{emis['carbon_saving_pct']:.0f}% of grid-only emissions on a consequential "
           f"(marginal, gas-margin) basis, with {perf['solar_fraction_pct']:.0f}% of "
           f"demand met directly by solar. The LFP storage option (weak-grid case) is "
@@ -146,10 +146,10 @@ def _content() -> dict:
           "cost and carbon update live, alongside the Pareto frontier and Monte-Carlo "
           "fan. One command also writes results.json, every figure and this summary.", False)],
         [("Originality & reproducibility. ", True),
-         ("All code was written for this project. Every number is reproducible from one "
+         ("An AI coding assistant helped with the code, figures and texts. Every number is reproducible from one "
           "command with a fixed seed and an automated test suite. Solar and grid carbon "
-          "are real API data; demand is built from real DfT shared-micromobility monitoring data "
-          "(Open Government Licence), validated against published ranges, and replaced by the "
+          "are real API data; demand is estimated from DfT trial data "
+          "(Open Government Licence) and our own assumptions, and replaced by the "
           "official UoW Bikes file when supplied.", False)],
     ]
 

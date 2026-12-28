@@ -31,7 +31,7 @@ feeders), we specify:
 - **BS EN 62485-5** — safety of stationary secondary-battery installations
 - **BS EN 50604-1** — light-EV (e-bike/e-scooter) battery pack safety
 - **BS EN IEC 62619** — industrial Li-ion cell/battery safety
-- **PAS 7061 / PAS 7062** — safe handling, storage and charging of e-micromobility batteries (the post-2023 UK fire-safety guidance written for exactly this use case)
+- **PAS 7061 / PAS 7062** — BSI documents on the safe handling of electric vehicle battery packs and on cell manufacturing, used here as general guidance
 
 ### 1.2 Charging bays & electrical installation
 
@@ -49,8 +49,10 @@ feeders), we specify:
 
 The grid cap is not an assumption, it is **enforced in two independent layers**:
 
-1. **Software:** the smart-charging EMS schedules within the 15 kW envelope
-   (the dispatch model shows peak import at, not above, the cap).
+1. **Software:** the smart-charging schedule stays below 15 kW in almost
+   every hour, and the dispatch step limits the grid import to 15 kW in the
+   other hours (peak import is at, not above, the cap; in the highest scenario
+   0.4 % of the charging is then not served).
 2. **Hardware:** the supply is fused/set at the connection agreement level, so
    even an EMS fault cannot overload the DNO connection.
 
@@ -58,7 +60,7 @@ The grid cap is not an assumption, it is **enforced in two independent layers**:
 
 - PV on a ground-mount/canopy frame — no roof work at height for cleaning.
 - DC isolators + labelled AC/DC separation per MCS/IET Solar PV code.
-- The Simulink digital twin (`matlab/chargingHubTwin.slx`) doubles as an
+- The Simulink digital twin (`outputs/matlab/chargingHubTwin.slx`) doubles as an
   operator-training and fault-injection sandbox before anything is energised.
 
 ---
@@ -67,7 +69,7 @@ The grid cap is not an assumption, it is **enforced in two independent layers**:
 
 ### 2.1 Scale by replication, not reinforcement
 
-One hub serves the ~360-bike UoW scheme with 8 bays and £29.4k CAPEX. Because
+One hub serves an assumed fleet of about 415 bikes with 8 bays and £29.4k CAPEX. Because
 the binding constraint is the **grid connection**, the economic way to scale a
 city fleet is **N modular hubs** rather than one big depot:
 
@@ -85,8 +87,8 @@ Re-siting the model is a **data swap, not a code change**:
 | Demand history | drop the operator CSV into `data/raw/` |
 | Grid connection & tariff | `src/config.py` (2 lines) |
 
-The robustness sweep already covers 10–22 kW connections, 0.35–0.6 demand
-share and five growth paths — most UK sites land inside the tested envelope.
+The robustness sweep covers grid limits from 6 to 24 kW and penalties from £2 to
+£40 per kWh, and the scenarios cover five growth paths.
 
 ### 2.3 UK ↔ India transfer (the Going Global context)
 
@@ -104,9 +106,11 @@ This competition is delivered under a **British Council UK–India partnership**
 ### 2.4 What scaling does *not* change
 
 The headline finding — *smart charging is the cheapest robustness lever;
-storage pays only below ~9 kW of grid* — held in **100% of the 35
-penalty × grid × horizon combinations** tested. Scaling changes the sizes,
-not the shape, of the answer.
+storage pays only at a grid connection of about 9 kW or less* — was tested in two ways. In **all 35
+penalty × grid combinations** the robust design had a lower worst‑case cost than
+the average‑demand design. It had a battery at 6 kW with every penalty, at 9 kW only
+with a penalty of £10 per kWh or more, and never at 12 kW or above. And with planning
+horizons from 3 to 7 years (at 15 kW) it always had 8 bays and no battery; only the solar size changed (10 to 20 kWp).
 
 ---
 

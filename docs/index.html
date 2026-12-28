@@ -311,7 +311,7 @@ pre.repro{font-size:12.5px;line-height:1.7;background:rgba(0,0,0,.35);border:1px
           <div class="stat" style="border-color:rgba(255,194,51,.4)"><div class="v accent-gold num" id="h-kpi-design">15 kWp · 0 kWh · 8 bays</div><div class="l">recommended robust design (solar · battery · smart bays)</div></div>
           <div class="stat"><div class="v accent-purple num" id="h-kpi-cost">−59.2%</div><div class="l">worst-case annual cost vs an average-demand design</div></div>
           <div class="stat"><div class="v accent-green num" id="h-kpi-serv">99.6%</div><div class="l">fleet service guaranteed in the worst future</div></div>
-          <div class="stat"><div class="v accent-blue num" id="h-kpi-co2">3.7 t</div><div class="l">CO₂ avoided per year (marginal basis)</div></div>
+          <div class="stat"><div class="v accent-blue num" id="h-kpi-co2">3.7 t</div><div class="l">CO₂ avoided per year with the highest demand (marginal basis)</div></div>
         </div>
       </div>
       <div class="tile hub-card reveal">
@@ -378,8 +378,8 @@ pre.repro{font-size:12.5px;line-height:1.7;background:rgba(0,0,0,.35);border:1px
     <div class="sec-head">
       <span class="kicker">The problem</span>
       <h2>The trap in sizing charging infrastructure</h2>
-      <p class="lead">UoW Bikes charges a mixed fleet of shared e-bikes and e-cargo bikes at a depot behind a
-      <b>constrained 15 kW grid connection</b> — a bigger import limit means a costly, slow DNO reinforcement.
+      <p class="lead">We model a hub for the UoW Bikes scheme: a mixed fleet of shared e-bikes and e-cargo bikes at one depot, behind an
+      assumed <b>15 kW grid connection</b> — a bigger import limit would mean a costly, slow DNO reinforcement.
       Demand swings with term-time, weather and multi-year growth. Size the hub for the <i>average</i> and it strands
       bikes on busy days; size it for the <i>worst case</i> and capital sits idle.</p>
     </div>
@@ -408,7 +408,7 @@ pre.repro{font-size:12.5px;line-height:1.7;background:rgba(0,0,0,.35);border:1px
       <div class="tile span2 reveal" style="--d:220">
         <h3>💡 The key insight: smart charging is the cheapest robustness lever</h3>
         <p style="color:var(--ink2);font-size:14.5px;margin-top:8px;max-width:900px">A bike returned in the evening only needs to be ready by morning, so the controller schedules charging into sunny and
-        cheap off-peak hours. That flattens the load below the grid limit — so at this connected site <b style="color:var(--ink)">a battery does not pay</b>.
+        cheap off-peak hours. That keeps the load below the grid limit in almost every hour — so at this connected site <b style="color:var(--ink)">a battery does not pay</b>.
         Storage only enters the design when the grid connection weakens to <b style="color:var(--ink)">≈9 kW or below</b>.
         <a href="#lab">Prove it yourself in the live lab ↓</a></p>
       </div>
@@ -421,7 +421,7 @@ pre.repro{font-size:12.5px;line-height:1.7;background:rgba(0,0,0,.35);border:1px
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Method</span>
-      <h2>Real data → 8,760-hour physics → five decision rules → stress-tested</h2>
+      <h2>Open data and assumptions → 8,760-hour physics → five decision rules → stress-tested</h2>
       <p class="lead">In plain terms: <b>the model chooses the design that still performs well when the future is worse than
       expected.</b> Everything is reproducible with one command (<code>python run_analysis.py</code>) and re-verified by CI on every push.</p>
     </div>
@@ -429,18 +429,18 @@ pre.repro{font-size:12.5px;line-height:1.7;background:rgba(0,0,0,.35);border:1px
       <span>UoW e-bike demand</span><i>→</i><span>Coventry solar (PVGIS)</span><i>→</i><span>West Midlands carbon (ESO)</span><i>→</i><span>8,760-hour simulation</span><i>→</i><span>150 designs</span><i>→</i><span>5 decision rules</span><i>→</i><b>robust recommendation</b>
     </div>
     <div class="three">
-      <div class="tile step reveal"><span class="pill-num">1</span><h3>Real demand, real solar, real carbon</h3>
-        <p>Demand is <b>calibrated to the UoW Bikes use case</b> using open shared-micromobility evidence (DfT monitoring data, 2022–24); the pipeline <b>auto-ingests the official UoW Bikes CSV when present</b>. Solar comes from the <b>PVGIS API</b> for Coventry; grid carbon from <b>National Grid ESO</b> (West Midlands).</p></div>
+      <div class="tile step reveal"><span class="pill-num">1</span><h3>Estimated demand, real solar, real carbon</h3>
+        <p>Demand is <b>estimated for the UoW Bikes scheme</b>: seasons and trip distance come from open DfT e-scooter trial data (2022–24); fleet size and use levels are <b>our assumptions</b>. No official UoW Bikes data was used. Solar comes from the <b>PVGIS API</b> for Coventry; grid carbon from <b>National Grid ESO</b> (West Midlands).</p></div>
       <div class="tile step reveal" style="--d:70"><span class="pill-num">2</span><h3>15 probability-weighted futures</h3>
-        <p>Low/Medium/High usage × five growth paths, evaluated at the 5-year design horizon — the demand range is <b>observed, not assumed</b>, and each future gets a likelihood.</p></div>
+        <p>Low/Medium/High usage × five growth paths, evaluated at the 5-year design horizon — the demand range and the likelihoods are <b>our assumptions</b>, guided by DfT data and published studies.</p></div>
       <div class="tile step reveal" style="--d:140"><span class="pill-num">3</span><h3>Hourly energy balance</h3>
         <p>For all 8,760 hours: PV serves demand first, surplus charges the battery then exports; deficits draw battery then the capped grid; what's left is <b>unmet</b> — the failure robust design must avoid.</p></div>
       <div class="tile step reveal"><span class="pill-num">4</span><h3>150 designs × 5 decision rules</h3>
         <p>Every PV × battery × bay combination scored under <b>naive, stochastic, CVaR, minimax-regret and maximin</b> rules — the robust pick must beat the worst case, not the average.</p></div>
       <div class="tile step reveal" style="--d:70"><span class="pill-num">5</span><h3>Stress-test the conclusion itself</h3>
-        <p>500-sample Monte-Carlo, Sobol global sensitivity, and a penalty × grid × horizon sweep: the recommendation wins in <b>100% of 35 combinations</b> — it is not an artefact of one assumption.</p></div>
+        <p>500-sample Monte-Carlo, Sobol global sensitivity, and a penalty × grid sweep: the robust design has a lower worst-case cost than the average-demand design in <b>all 35 combinations</b>. A second sweep covers planning horizons from 3 to 7 years.</p></div>
       <div class="tile step reveal" style="--d:140"><span class="pill-num">6</span><h3>Validate &amp; operate</h3>
-        <p><b>9/9 outputs and inputs</b> sit inside published benchmark ranges; an LP dispatch verifies the greedy controller; a <b>MATLAB/Simulink digital twin</b> shows how the chosen hub runs day-to-day.</p></div>
+        <p><b>9/9 outputs and inputs</b> sit inside published benchmark ranges; an LP dispatch verifies the greedy controller; a <b>MATLAB/Simulink digital twin</b> shows the operation of an example hub (25 kWp, 30 kWh battery) on a summer day.</p></div>
     </div>
   </div>
 </section>
@@ -538,7 +538,7 @@ pre.repro{font-size:12.5px;line-height:1.7;background:rgba(0,0,0,.35);border:1px
       <span class="kicker">Battery threshold</span>
       <h2>When does a battery actually pay?</h2>
       <p class="lead">At the campus hub's <b>15 kW connection, the recommendation is 0 kWh of battery</b> — smart charging alone
-      keeps the load under the limit. Weaken the connection to <b>around 8–10 kW</b> and storage starts entering the
+      keeps the load under the limit in almost every hour. Weaken the connection to <b>around 8–10 kW</b> and storage starts entering the
       optimal design. This is <b>not an anti-battery result</b>: it avoids unnecessary battery cost, degradation and
       material impact when smart charging can solve the problem — and it tells you exactly when storage becomes worth it.</p>
     </div>
@@ -610,9 +610,9 @@ pre.repro{font-size:12.5px;line-height:1.7;background:rgba(0,0,0,.35);border:1px
         <div class="icon">📈</div><h3>Scalability</h3>
         <ul class="tick">
           <li><b>Site-agnostic by design:</b> swap the PVGIS coordinates, the demand CSV and the grid cap — the same pipeline re-sizes a hub anywhere.</li>
-          <li><b>Campus → city:</b> one hub serves ~360 bikes; a city fleet replicates hubs rather than up-sizing one (modular £29k units, no DNO reinforcement).</li>
+          <li><b>Campus → city:</b> one hub is sized for an assumed fleet of about 415 bikes; a city fleet replicates hubs rather than up-sizing one (modular £29k units, no DNO reinforcement).</li>
           <li><b>UK ↔ India transfer:</b> under the British Council partnership the same model resizes for Indian solar yields (~1.6× Coventry) and 2/3-wheeler fleets — where the weak-grid storage result becomes the binding case.</li>
-          <li><b>Growth-proof:</b> designs are sized across 0–15%/yr growth with S-curve saturation, so scale-up is already priced in.</li>
+          <li><b>Growth included:</b> designs are sized for five years of growth at 0–15% per year. With a longer horizon the best solar size changes.</li>
         </ul>
       </div>
       <div class="tile reveal" style="--d:70">
@@ -620,8 +620,8 @@ pre.repro{font-size:12.5px;line-height:1.7;background:rgba(0,0,0,.35);border:1px
         <ul class="tick">
           <li><b>Chemistry first:</b> where storage is used (weak-grid sites) we specify <b>LFP</b> — no cobalt/nickel, higher thermal-runaway onset than NMC.</li>
           <li><b>Standards-mapped:</b> BS EN 62485-5 (stationary batteries), BS EN 50604-1 (light-EV packs), BS 7671 + IP65-rated outdoor bays, Type-B RCD per charge circuit.</li>
-          <li><b>Fire &amp; layout:</b> battery cabinet outdoors with 1 m clearance and thermal cut-off; bays under a canopy — charging e-bike packs sheltered, ventilated and away from building escape routes (PAS 7061/7062 handling).</li>
-          <li><b>Electrical headroom:</b> smart charging caps peak draw below the 15 kW connection — the controller enforces the limit in software <i>and</i> the supply is fused for it in hardware.</li>
+          <li><b>Fire &amp; layout:</b> battery cabinet outdoors with 1 m clearance and thermal cut-off; bays under a canopy — charging e-bike packs sheltered, ventilated and away from building escape routes (PAS 7061, written for electric vehicle packs, is used as general guidance).</li>
+          <li><b>Electrical headroom:</b> the controller keeps the grid draw at or below the 15 kW limit in software <i>and</i> the supply is fused for it in hardware.</li>
         </ul>
       </div>
       <div class="tile reveal" style="--d:140">
@@ -643,7 +643,7 @@ pre.repro{font-size:12.5px;line-height:1.7;background:rgba(0,0,0,.35);border:1px
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Validation &amp; reproducibility</span>
-      <h2>Every number checked, every claim reproducible</h2>
+      <h2>Model results: checked and reproducible</h2>
     </div>
     <div class="two" style="align-items:start">
       <div class="tile reveal">
@@ -654,19 +654,19 @@ pre.repro{font-size:12.5px;line-height:1.7;background:rgba(0,0,0,.35);border:1px
         <div class="tile reveal">
           <h3>Feasible with off-the-shelf kit, today</h3>
           <p style="font-size:14px;color:var(--ink2);margin-top:6px">Mono-Si PV (20% module efficiency), standard 3 kW AC bays, optional LFP cabinet — no exotic hardware, no planning-triggering structures. The Simulink digital twin
-          (<code>matlab/chargingHubTwin.slx</code>) reproduces the EMS behaviour for operations hand-over.</p>
+          (<code>outputs/matlab/chargingHubTwin.slx</code>) reproduces the EMS behaviour for operations hand-over.</p>
         </div>
         <div class="tile reveal" style="--d:80">
           <h3>Carbon &amp; energy impact</h3>
           <ul class="tick" style="margin-top:6px">
-            <li><b>3.7 tCO₂/yr avoided</b> (marginal-grid basis; 55 t over the PV lifetime) — stated honestly on a consequential basis, not inflated.</li>
-            <li><b>15%</b> of charging served directly by on-site sun at the recommended size — every extra kWp raised self-consumption until export caps bind.</li>
-            <li>Displaces <b>~10,200 kWh/yr</b> of marginal gas generation.</li>
+            <li><b>3.7 tCO₂/yr avoided</b> with the highest demand (marginal-grid basis). The weighted average of all 15 scenarios is about 1.5 t/yr.</li>
+            <li><b>15%</b> of charging served directly by on-site sun at the recommended size, with the highest demand. A larger array gives the bikes more solar energy, but each extra kWp adds less.</li>
+            <li>Displaces <b>~10,200 kWh/yr</b> of marginal gas generation, with the highest demand.</li>
           </ul>
         </div>
         <div class="tile reveal" style="--d:160">
           <h3>Open &amp; auditable</h3>
-          <p style="font-size:14px;color:var(--ink2);margin-top:6px">MIT-licensed. Deterministic (seeded). 11 regression tests + CI on every push. One command rebuilds every figure on this page — and this page itself
+          <p style="font-size:14px;color:var(--ink2);margin-top:6px">MIT-licensed. Deterministic (seeded). 11 regression tests + CI on every push. One command rebuilds the main results, a second script rebuilds this page — and this page itself
           <b>re-derives the headline numbers in your browser</b> (<span id="engine-delta2">engine check pending…</span>).</p>
         </div>
       </div>
@@ -1425,9 +1425,9 @@ const TOUR=[
   {sec:"#case",t:"<b>1 \u00b7 Problem.</b> Shared e-bike demand is uncertain: an average-demand hub fails on busy days, an oversized one wastes capital \u2014 we want the design that stays balanced.",act:()=>{if(hubPlaying) $("hub-play").click(); setDesign(15,0,8,15);}},
   {sec:"#approach",t:"<b>2 \u00b7 Data &amp; method.</b> Open solar, carbon and mobility data feed an 8,760-hour simulation \u2014 150 designs are tested across 15 futures under five decision rules.",act:null},
   {sec:"#lab",t:"<b>3 \u00b7 Recommended design.</b> The robust answer: 15 kWp solar, no battery, 8 smart bays \u2014 \u00a319,232 worst-case cost and 99.6% guaranteed service.",act:()=>setDesign(15,0,8,15)},
-  {sec:"#lab",t:"<b>4 \u00b7 Live model.</b> Everything recomputes in the browser \u2014 the average-demand design turns the status red: cheap on paper, fragile at peaks.",act:()=>setDesign(5,0,4,15)},
+  {sec:"#lab",t:"<b>4 \u00b7 Live model.</b> Everything recomputes in the browser \u2014 the average-demand design turns the status amber: cheap on paper, little headroom at peaks.",act:()=>setDesign(5,0,4,15)},
   {sec:"#threshold",t:"<b>5 \u00b7 Battery threshold.</b> Weaken the grid to 8 kW and the optimiser adds storage live \u2014 batteries pay only when the connection is weak, around 8\u201310 kW.",act:()=>{setDesign(15,20,8,8); optimise();}},
-  {sec:"#impact",t:"<b>6 \u00b7 Robustness &amp; validation.</b> The conclusion held across all 35 stress-test combinations; 9 of 9 checks sit in published ranges; one command reproduces it all.",act:()=>setDesign(15,0,8,15)},
+  {sec:"#impact",t:"<b>6 \u00b7 Robustness &amp; validation.</b> In all 35 stress-test combinations the robust design had a lower worst-case cost than the average-demand design; 9 of 9 checks sit in published ranges; one command reproduces the main results.",act:()=>setDesign(15,0,8,15)},
   {sec:"#hero",t:"<b>7 \u00b7 Final message.</b> The prototype turns uncertain e-bike demand into a clear infrastructure decision: how much solar, whether a battery is needed, and how many smart bays to install.",act:null},
 ];
 let tourIdx=0,tourT0=null,tourTick=null;

@@ -2,8 +2,10 @@
 
 This folder adds a **MATLAB + Simulink** study on top of the Python robust-sizing
 model. Python decides *what to build* (robust PV + bays under uncertainty);
-MATLAB/Simulink shows *how to operate it* — and validates it with a digital twin.
-Everything reads the **same real datasets** (`../data/`) so the two layers agree.
+MATLAB/Simulink shows *how such a hub can be operated*, with an example hub (25 kWp
+solar, 30 kWh battery) on a summer day, and checks this example with a digital twin.
+Both layers read the same files in `../data/` (real solar data, estimated demand data).
+The charging energy per vehicle (0.5 kWh a day) is an assumption of the MATLAB part.
 
 ## What it does (one master script, four parts)
 
@@ -33,7 +35,8 @@ matlab -batch "cd('matlab'); run_matlab_study"
 
 Requires: MATLAB + **Optimization Toolbox** (for `linprog`) + **Simulink**
 (R2026a used here). Run the Python pipeline first (or just clone the repo — the
-real data CSVs are committed) so `../data/` exists.
+data CSVs are committed: real solar and carbon data, estimated demand data) so
+`../data/` exists.
 
 ## Outputs
 - `matlab_opt1_fleet_load.png` — load profiles by fleet size
