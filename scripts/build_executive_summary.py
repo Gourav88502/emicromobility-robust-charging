@@ -85,7 +85,7 @@ def _content() -> dict:
         [("Methodology (Figure 1). ", True),
          ("We build Low, Medium and High demand scenarios from real DfT shared-micromobility "
           "monitoring data (all UK trial areas), adapted to a UoW e-bike scheme, and scale them "
-          "across a growth range into nine weighted scenarios; the official UoW Bikes file is used "
+          "across a growth range into 15 weighted scenarios; the official UoW Bikes file is used "
           "when provided. A physics-based route model (Burani 2022; Ouf 2023) gives the energy each "
           "ride draws from gradient, speed and assist, and produces the Theme 2 "
           "charge/discharge profiles. An hourly model (8,760 h) sends solar to "

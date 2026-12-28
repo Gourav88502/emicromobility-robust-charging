@@ -31,7 +31,7 @@ from .energy_balance import simulate_fast, meets_service_target
 from .economics import Design
 
 # Two-tier dispatch strategy (the rigorous AND tractable way to couple LP):
-#   * The full 150-design x 9-scenario SEARCH uses the fast greedy dispatch
+#   * The full 150-design x 15-scenario SEARCH uses the fast greedy dispatch
 #     surrogate (~25 s for the whole pipeline).
 #   * Every REPORTED design (the naive baseline + each decision-rule winner) is
 #     then re-evaluated under LP-OPTIMAL rolling-horizon dispatch, and we verify

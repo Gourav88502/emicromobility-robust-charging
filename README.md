@@ -72,7 +72,7 @@ A shared e‑bike **charging hub** (e‑bikes and e‑cargo bikes) for the **UoW
 
 ![Methodology flow](outputs/methodology_flow.png)
 
-1. **Demand scenarios (Low/Medium/High × growth)** built from the **UoW Bikes** shared e‑bike demand (trips, fleet size, trip distance), scaled across a year‑on‑year growth range into nine probability‑weighted scenarios.
+1. **Demand scenarios (Low/Medium/High × growth)** built from the **UoW Bikes** shared e‑bike demand (trips, fleet size, trip distance), scaled across a year‑on‑year growth range into 15 probability‑weighted scenarios.
 2. **Smart charging**: the flexible daily charging energy is scheduled across the hub dwell window following PV + off‑peak tariff (the realistic managed‑charging load shape, Theme 2).
 3. **Hourly energy‑balance dispatch** over 8,760 hours: PV → demand → battery (PV time‑shift) → grid (capped, with export also capped) → unmet. Numba‑JIT (~100× faster).
 4. **Robust optimisation** of every PV (5–25 kWp) × battery (0–50 kWh) × charge‑bay (4–20) combination against 15 demand scenarios using **five decision rules**: naive, two‑stage **stochastic program**, **CVaR** (risk‑averse), **minimax‑regret** and **maximin**.
@@ -253,13 +253,13 @@ Nine uncertain variables are propagated through Monte‑Carlo and ranked by torn
 
 ## 8. Originality & academic integrity
 
-This is **100 % original work** written for this competition:
+This project was made for this competition.
 
-- All model code, the dispatch engine, the five‑rule optimisation, the Sobol and robustness analyses, and every figure were written from scratch for this project.
+- **AI help:** an AI coding assistant (Claude, by Anthropic) helped us to write and check the code, the figures and the texts.
 - **Data provenance is explicit**: live **PVGIS** solar (Coventry) and live **National Grid ESO** carbon intensity (West Midlands) are real API pulls; demand is **calibrated to the UoW Bikes use case** from the open **DfT shared‑micromobility monitoring data** (Open Government Licence, Jan 2022–May 2024), validated against published ranges, and the pipeline **auto‑ingests the official `UoW Bikes Data(Sheet1).csv` when provided**.
 - Seven model outputs are **validated** against published benchmark ranges, and the headline conclusion is shown to be **robust to its own assumptions** (penalty × grid × horizon).
 - Every numeric assumption carries an inline source comment in `config.py`; all literature is cited in `REFERENCES.md`.
-- No text or code was copied from third parties. The repository is self‑contained and fully reproducible, supporting the competition's AI/plagiarism checks.
+- The repository is self‑contained and fully reproducible.
 
 ---
 
